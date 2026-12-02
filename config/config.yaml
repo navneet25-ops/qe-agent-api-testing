@@ -1,0 +1,44 @@
+ai:
+  runtime: "cursor_cli"
+  active_profile: "free"
+  auto_downgrade_to_free: true
+  strict_budget_enforcement: true
+  stage_overrides:
+    test_generation: null
+    failure_triage: null
+
+  profiles:
+    free:
+      model: "auto"
+      input_cost_per_1k: 0.0
+      output_cost_per_1k: 0.0
+      max_tokens_per_run: 15000
+      description: "Zero marginal cost using Cursor included/free models"
+
+    balanced:
+      model: "gpt-5.3-codex-low"
+      input_cost_per_1k: 0.00015
+      output_cost_per_1k: 0.00060
+      max_tokens_per_run: 25000
+      description: "Low-cost fast tier for larger specs"
+
+    performance:
+      model: "claude-opus-5-think"
+      input_cost_per_1k: 0.003
+      output_cost_per_1k: 0.015
+      max_tokens_per_run: 40000
+      description: "High-reasoning tier when paid credits are budgeted"
+
+  categories:
+    - positive
+    - negative
+    - boundary
+    - auth
+    - schema
+
+  max_retries: 2
+
+cli:
+  default_base_url: "http://localhost:8123"
+  default_profile: "free"
+  default_max_tokens: 15000

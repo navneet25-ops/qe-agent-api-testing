@@ -1,0 +1,188 @@
+openapi: 3.0.3
+info:
+  title: QE Sandbox API
+  version: 1.0.0
+  description: Deterministic local sandbox with intentional reproducible defects.
+servers:
+  - url: http://localhost:8000
+    description: Local sandbox
+paths:
+  /health:
+    get:
+      summary: Health check
+      operationId: health
+      tags: [health]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+  /users:
+    get:
+      summary: List users
+      operationId: list_users
+      tags: [users]
+      responses:
+        '200':
+          description: A list of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserOut'
+    post:
+      summary: Create a user
+      operationId: create_user
+      tags: [users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+  /users/{user_id}:
+    get:
+      summary: Get a user by id
+      operationId: get_user
+      tags: [users]
+      parameters:
+        - in: path
+          name: user_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorOut'
+  /admin/secrets:
+    get:
+      summary: Admin secrets (missing auth guard — intentional defect)
+      operationId: admin_secrets
+      tags: [admin]
+      parameters:
+        - in: header
+          name: authorization
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Secrets
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  secret:
+                    type: string
+                  token:
+                    type: string
+  /orders:
+    get:
+      summary: List orders
+      operationId: list_orders
+      tags: [orders]
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A list of orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderOut'
+  /orders/{order_id}:
+    get:
+      summary: Get an order by id
+      operationId: get_order
+      tags: [orders]
+      parameters:
+        - in: path
+          name: order_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: An order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderOut'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorOut'
+components:
+  schemas:
+    UserOut:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+      required: [id, name, email, role]
+    UserCreate:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+      required: [name, email]
+    OrderOut:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        total:
+          type: number
+        status:
+          type: string
+      required: [id, user_id, total, status]
+    ErrorOut:
+      type: object
+      properties:
+        error:
+          type: string
+        code:
+          type: integer
+      required: [error, code]

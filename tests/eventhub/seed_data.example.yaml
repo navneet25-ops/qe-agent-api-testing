@@ -1,0 +1,14 @@
+# Copy to seed_data.yaml and fill after register/login on EventHub.
+# Do not commit seed_data.yaml (JWT). See tests/eventhub/README.md.
+
+auth:
+  auth_token: "Bearer <paste-jwt-here>"
+  email: "your-team@example.com"
+  password: "secret123"
+
+events:
+  id: 1
+
+bookings:
+  id: 1
+  ref: "REF-PLACEHOLDER"

@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# OS / IDE
+.DS_Store
+.idea/
+.cursor/
+
+# Runtime artifacts (regenerate locally)
+reports/
+*.log
+
+# Secrets — use seed_data.example.yaml as template
+tests/eventhub/seed_data.yaml
+
+# Optional local overrides
+.env
+.env.*
+
+# Personal learning notes (local only — not published)
+Documentation/Learning_Docs/

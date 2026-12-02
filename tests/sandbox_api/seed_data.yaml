@@ -1,0 +1,26 @@
+# Seed data for stateful / authenticated endpoints.
+# Values here are injected into test requests by RequestExecutor:
+#   - auth_token  -> Authorization header
+#   - x_api_key   -> X-API-Key header
+#   - <entity>_id -> path parameter substitution (e.g. {user_id}, {order_id})
+
+users:
+  user_id: 1
+  valid_user_id: 1
+  another_user_id: 2
+  admin_user_id: 3
+  nonexistent_user_id: 999999
+  boundary_overflow_user_id: 9999999
+  auth_token: "Bearer seed-token-abc123"
+
+orders:
+  order_id: 101
+  valid_order_id: 101
+  another_order_id: 102
+  nonexistent_order_id: 9999
+  schema_drift_order_id: 101
+
+auth:
+  valid_token: "Bearer seed-token-abc123"
+  invalid_token: "Bearer invalid-token"
+  missing_token: null
